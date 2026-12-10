@@ -1,0 +1,15 @@
+{
+    "compilerOptions": {
+        "target": "es2022",
+        "module": "es2022",
+        "moduleResolution": "Bundler",
+
+        "rootDir": "./src",
+        "outDir": "./scripts",
+
+        "strict": true,
+        "noEmitOnError": true,
+        "skipLibCheck": true
+    },
+    "include": ["src/**/*.ts"]
+}

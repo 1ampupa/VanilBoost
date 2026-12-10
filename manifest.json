@@ -1,0 +1,29 @@
+{
+    "format_version": 3,
+    "header": {
+        "name": "VanilBoost",
+        "description": "VanilBoost by 1ampupa. Boost the quality. Boost the gameplay.",
+        "uuid": "50a157ce-c19c-4232-b968-aa0f3f81d58d",
+        "version": "1.0.0",
+        "min_engine_version": "1.26.70"
+    },
+    "modules": [
+        {
+            "type": "data",
+            "uuid": "ff5d13aa-d90a-4642-8523-716c333b895d",
+            "version": "1.0.0"
+        },
+        {
+            "type": "script",
+            "uuid": "9dbb9884-5c79-4116-a72f-f6a84e9d84f7",
+            "version": "1.0.0",
+            "entry": "scripts/main.js"
+        }
+    ],
+    "dependencies": [
+        {
+            "module_name": "@minecraft/server",
+            "version": "2.12.0"
+        }
+    ]
+}
