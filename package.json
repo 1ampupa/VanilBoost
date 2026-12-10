@@ -7,5 +7,5 @@
     "build": "tsc",
     "watch": "tsc --watch",
     "check": "tsc --noEmit"
-}
+  }
 }

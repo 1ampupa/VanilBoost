@@ -1,0 +1,60 @@
+name: VanilBoost CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: vanilboost-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Validate manifest
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8'))"
+
+      - name: Clean previous scripts
+        run: |
+          rm -rf scripts
+          mkdir -p scripts
+
+      - name: Build Behavior Pack
+        run: npm run build
+
+      - name: Package Behavior Pack
+        run: |
+          mkdir -p dist
+          zip -r dist/VanilBoost.mcpack \
+            manifest.json \
+            pack_icon.png \
+            scripts/ \
+            recipes/ \
+            blocks/ \
+            items/
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VanilBoost
+          path: dist/VanilBoost.mcpack
