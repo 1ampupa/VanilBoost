@@ -65,4 +65,3 @@ jobs:
         with:
           files: dist/VanilBoost.mcpack
           generate_release_notes: true
-
