@@ -13,7 +13,7 @@ This is a behaviour pack created to improve the quality of survival gameplay whi
 and much more!
 
 ### Roadmap
-##### v1.0
+##### v1.0.0
 - QoL recipes such as slabs/stairs to full block(s)
 - Woodcutting via stonecutter (or custom block)
 - Recall system 
