@@ -52,12 +52,6 @@ jobs:
             recipes/ \
             blocks/ \
             items/
-
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: VanilBoost
-          path: dist/VanilBoost.mcpack
           
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
