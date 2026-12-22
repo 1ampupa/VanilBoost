@@ -4,7 +4,7 @@
         "name": "VanilBoost",
         "description": "VanilBoost by 1ampupa. Boost the quality. Boost the gameplay.",
         "uuid": "50a157ce-c19c-4232-b968-aa0f3f81d58d",
-        "version": "1.0.0",
+        "version": "0.1.1",
         "min_engine_version": "1.26.70"
     },
     "modules": [

@@ -1,4 +1,5 @@
 import { Player } from "@minecraft/server";
+import { selectFrom } from "../utils/random";
 
 const greetingMessage: Array<string> = [
     "Hi, ",
@@ -20,10 +21,6 @@ const greetingMessage: Array<string> = [
     "EVERYONE, LOOK WHO'S HERE: "
 ];
 
-function getRandomMessage(): string {
-    return greetingMessage[+Math.floor(Math.random() * (greetingMessage.length + 1))]
-}
-
 export function showWelcomeMessage(player: Player): void {
-    player.sendMessage(getRandomMessage() + player.name + ", welcome to the server!");
+    player.sendMessage(selectFrom(greetingMessage) + player.name + ", welcome to the server!");
 }

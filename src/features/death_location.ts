@@ -1,4 +1,5 @@
-import { Player } from "@minecraft/server";
+import { Player, PlayerPermissionLevel } from "@minecraft/server";
+import { selectFrom } from "../utils/random";
 
 const randomName = [
     "Death",
@@ -14,19 +15,15 @@ const randomName = [
     "Yama"
 ]
 
-function getRandomMessage(): string {
-    return randomName[+Math.floor(Math.random() * (randomName.length + 1))]
-}
-
 function getPlayerDeathLocation(player: Player): string {
-    const dimension = player.dimension;
+    const dimension = player.dimension.id;
     const location = player.location;
-    const x = location.x;
-    const y = location.y;
-    const z = location.z;
+    const x = Math.floor(location.x);
+    const y = Math.floor(location.y);
+    const z = Math.floor(location.z);
     return `${dimension} at §c${x} §9${y} §a${z}§r`;
 }
 
 export function showPlayerDeathLocation(player: Player): void {
-    player.sendMessage(`[${getRandomMessage()}] §Your last death location was in ${getPlayerDeathLocation(player)}`);
+    player.sendMessage(`§c[${selectFrom(randomName)}] §rYour last death location was in ${getPlayerDeathLocation(player)}.`);
 }
