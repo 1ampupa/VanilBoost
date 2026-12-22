@@ -52,11 +52,7 @@ jobs:
           mkdir -p dist
           zip -r dist/VanilBoost.mcpack \
             manifest.json \
-            pack_icon.png \
-            scripts/ \
-            recipes/ \
-            blocks/ \
-            items/
+            scripts/
           
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
